@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "current_version": "1.0.0",
+  "minimum_supported_version": "1.0.0",
+  "release_notes_url": "docs/RELEASE_NOTES.md",
+  "platforms": {
+    "windows": {
+      "architecture": ["x86_64", "amd64"],
+      "download_url": "",
+      "sha256": "",
+      "size": 0,
+      "executable": "HBLauncher.exe"
+    },
+    "linux": {
+      "architecture": ["x86_64", "amd64"],
+      "download_url": "",
+      "sha256": "",
+      "size": 0,
+      "executable": "HBLauncher.x86_64"
+    }
+  }
+}

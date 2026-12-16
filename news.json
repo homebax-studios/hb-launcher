@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "news-2026-12-10-example-game",
+      "title": "Example Game je k dispozici ke stažení",
+      "date": "2026-12-10",
+      "summary": "Referenční hra demonstrující HB SDK a podepsané launch tickety byla vydána ve verzi 1.0.0 pro Windows a Linux. Stáhněte ji v sekci Knihovna a spusťte přímo z launcheru.",
+      "body": "Example Game slouží jako živý vzor pro studia Homebax Studios: ukazuje strukturu game.json, balíčku ZIP i ověření launch ticketu uvnitř hry.",
+      "url": "games/example-game/README.md",
+      "image": ""
+    },
+    {
+      "id": "news-2026-12-05-hollow-signal",
+      "title": "Hollow Signal: testovací build 0.4.0",
+      "date": "2026-12-05",
+      "summary": "Testovací verze Hollow Signal je viditelná jen po zapnutí testovacího režimu v Nastavení. Balíček zatím není publikovaný, k dispozici jsou metadata a dokumentace.",
+      "body": "",
+      "url": "games/hollow-signal/README.md",
+      "image": ""
+    },
+    {
+      "id": "news-2026-11-28-beneath-the-horizon",
+      "title": "Beneath The Horizon: příběh a požadavky",
+      "date": "2026-11-28",
+      "summary": "Připravovaná dobrodružná hra odhalila první detaily. Dokud nebude publikován instalační balíček, launcher hru zobrazí s upozorněním, že ji zatím nelze nainstalovat.",
+      "body": "",
+      "url": "games/beneath-the-horizon/README.md",
+      "image": ""
+    }
+  ]
+}
