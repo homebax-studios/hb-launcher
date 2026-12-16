@@ -35,10 +35,10 @@
   },
   "distribution": {
     "download_url": "https://raw.githubusercontent.com/HOMEbax-Studios/HB-Launcher-System/main/games/example-game/dist/example-game-1.0.0.zip",
-    "download_size": 9594,
+    "download_size": 9788,
     "installed_size": 24576,
     "archive_format": "zip",
-    "checksum_sha256": "0d3015fddc46a2401a91903d09d267eb86b34f1cd17b86d23ab41ab60671c90e",
+    "checksum_sha256": "d68fd0b4171c398a7912b61c7553bed1c086e11539ccf1ebc2322b00d71db3e6",
     "download_mirrors": [],
     "package_version": "1.0.0"
   },

@@ -1,0 +1,173 @@
+
+name: Bug report
+description: Report a bug in HB Launcher or a game distributed through it.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report a bug!
+
+        Before submitting:
+        - Make sure the issue is related to HB Launcher or a game distributed through it.
+        - Search existing open and closed issues to avoid duplicates.
+        - Report only one bug per issue.
+        - Use the latest available version of HB Launcher whenever possible.
+        - Provide as much information as you can. You do not need to fill in optional fields you cannot answer.
+        - Do not share passwords, authentication tokens, or other private information.
+
+  - type: input
+    id: problem_title
+    attributes:
+      label: Problem title
+      description: A short and descriptive name for the problem.
+      placeholder: "Example: Game download gets stuck at 0%"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: affected_product
+    attributes:
+      label: Affected product
+      description: Where does the problem occur?
+      options:
+        - HB Launcher
+        - A game distributed through HB Launcher
+        - Both HB Launcher and a game
+    validations:
+      required: true
+
+  - type: input
+    id: game_name
+    attributes:
+      label: Game name or HB Launcher
+      description: Specify the affected game or write HB Launcher.
+      placeholder: "Example: HB Launcher / Game Name"
+    validations:
+      required: true
+
+  - type: input
+    id: game_id
+    attributes:
+      label: Game ID
+      description: If the issue affects a game, provide its HB Launcher ID. Leave empty if not applicable.
+      placeholder: "Example: 0009"
+
+  - type: dropdown
+    id: launcher_version
+    attributes:
+      label: HB Launcher version
+      description: Which version of HB Launcher are you using?
+      options:
+        - Latest version
+        - Previous version
+        - Beta / Preview
+        - Development build
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: issue_category
+    attributes:
+      label: Problem category
+      description: What type of problem are you experiencing?
+      options:
+        - Installation / Setup
+        - Download
+        - Update
+        - Launching a game
+        - Game crashes
+        - Performance / FPS
+        - User interface / Visual issue
+        - Login / Account
+        - Library / Game management
+        - Network / Connection
+        - Files / Storage
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: system_info
+    attributes:
+      label: Hardware and operating system
+      description: |
+        Provide your device specifications and operating system.
+
+        Include whatever you know:
+        - Operating system and version
+        - CPU
+        - GPU
+        - RAM
+        - Available storage (if relevant)
+
+        You do not need to provide every detail.
+      placeholder: "Windows 11 64-bit, Intel Core i5-13420H, Intel UHD Graphics, 16 GB RAM"
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem description
+      description: |
+        Describe what happened and what you expected to happen instead.
+
+        Include any error messages if available.
+        You can also attach screenshots, videos, or logs.
+      placeholder: |
+        What happened?
+
+        What did you expect to happen?
+
+        Additional information (optional)...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction_steps
+    attributes:
+      label: Steps to reproduce
+      description: |
+        Explain how to trigger the problem.
+
+        Write the steps in order. If you do not know exactly how to reproduce it, describe what you were doing when it happened.
+      placeholder: |
+        1. Open HB Launcher.
+        2. Open the game library.
+        3. Select a game.
+        4. Click Install.
+        5. The download gets stuck.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does this happen?
+      options:
+        - Every time
+        - Frequently
+        - Sometimes
+        - Only happened once
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional_info
+    attributes:
+      label: Additional information
+      description: |
+        Anything else that could help us investigate?
+
+        You can provide:
+        - Logs or error messages
+        - Screenshots or videos
+        - Relevant files or configuration details
+        - Other observations
+
+        Leave empty if you have nothing else to add.
+      placeholder: "Additional details (optional)..."
+    validations:
+      required: false
