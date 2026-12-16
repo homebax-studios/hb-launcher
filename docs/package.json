@@ -1,0 +1,15 @@
+{
+  "name": "hb-launcher",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Homebax Studios — HB Launcher website",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "npx serve docs",
+    "dev": "npx serve docs",
+    "check": "node --check docs/js/main.js"
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}

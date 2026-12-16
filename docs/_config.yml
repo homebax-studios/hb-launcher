@@ -1,0 +1,14 @@
+title: Homebax Studios
+description: Independent game development studio.
+
+url: "https://homebax-studios.github.io"
+baseurl: "/hb-launcher"
+
+markdown: kramdown
+permalink: pretty
+
+exclude:
+  - README.md
+  - node_modules
+  - package.json
+  - package-lock.jsonf
