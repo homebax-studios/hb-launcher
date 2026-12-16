@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "owner": "HOMEbax-Studios",
+    "name": "HB-Launcher-System",
+    "branch": "main",
+    "raw_base_url": "https://raw.githubusercontent.com/HOMEbax-Studios/HB-Launcher-System/main"
+  },
+  "endpoints": {
+    "catalog": "https://raw.githubusercontent.com/HOMEbax-Studios/HB-Launcher-System/main/catalog.json",
+    "launcher": "https://raw.githubusercontent.com/HOMEbax-Studios/HB-Launcher-System/main/launcher.json",
+    "news": "https://raw.githubusercontent.com/HOMEbax-Studios/HB-Launcher-System/main/news.json",
+    "tickets": "https://raw.githubusercontent.com/HOMEbax-Studios/HB-Launcher-System/main/tickets/"
+  },
+  "paths": {
+    "games": "games/",
+    "schemas": "schemas/",
+    "tickets": "tickets/"
+  },
+  "network": {
+    "timeout_seconds": 30,
+    "cache_enabled": true,
+    "cache_ttl_seconds": 900,
+    "allow_https_only": true,
+    "allow_loopback_http": false,
+    "max_redirects": 4,
+    "retry_count": 2,
+    "allowed_domains": [
+      "raw.githubusercontent.com",
+      "github.com",
+      "objects.githubusercontent.com",
+      "codeload.github.com"
+    ],
+    "mirrors": []
+  }
+}
