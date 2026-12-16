@@ -67,6 +67,11 @@ SHA-256, bezpečné rozbalování, atomická instalace). Proti kategorii 4 posky
 7. **Manifest integrity** – instalace zapíše `.hb/install.json` se SHA-256
    každého souboru. Před každým spuštěním hry launcher ověří integritu
    instalace (`CHECKSUM_MISMATCH` při změně souborů).
+8. **Limit rychlosti a ochrana proti zahlcení** – stahování respektuje
+   volitelný rate limit (limit v kB/s v Nastavení); počet přesměrování je
+   omezen `max_redirects`, počet opakování `retry_count` a každý požadavek má
+   timeout. Limit lze nastavit i v `network` konfiguraci, takže zneužitý
+   klient nezpůsobí neomezené stahování.
 
 ## 4. Aktualizace
 
@@ -204,7 +209,8 @@ autorizaci**, nikoli jako neprolomitelný DRM:
   `INVALID_METADATA`, `GAME_UNAVAILABLE`, `MISSING_DOWNLOAD_URL`,
   `DOWNLOAD_FAILED`, `CHECKSUM_MISMATCH`, `INSUFFICIENT_STORAGE`,
   `UNSUPPORTED_PLATFORM`, `SDK_MISSING`, `INVALID_LAUNCH_TICKET`,
-  `LAUNCHER_OUTDATED`, …), český i anglický text a technický kontext.
+  `LAUNCHER_OUTDATED`, `INVALID_JSON`, …), český i anglický text a technický
+  kontext. Kompletní seznam je v `core/hb_errors.gd` (`HBErrors.all_codes()`).
 - Chyby se logují do `user://logs/` (rotace starých souborů). **Uživatel
   nikdy nevidí surový stack trace** – UI zobrazí lokalizovanou hlášku a kód.
 - Logy neobsahují obsah launch ticketů ani tajné klíče.

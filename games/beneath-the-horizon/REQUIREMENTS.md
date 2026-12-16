@@ -7,37 +7,37 @@
 
 | Součást | Požadavek |
 | --- | --- |
-| Operační systém | Windows 10 (64-bit) nebo Linux (glibc 2.31+, X11 nebo Wayland) |
+| Operační systém (OS) | Windows 10 (64-bit), Android, Linux (glibc 2.31+, X11 nebo Wayland) |
 | Architektura | x86_64 (amd64) |
-| Procesor | Quad-core 2,5 GHz |
-| Operační paměť | 8 GB RAM |
-| Grafická karta | Vulkan 1.2 kompatibilní GPU (GTX 1050 / RX 570) |
-| Video paměť | 2 GB |
-| Grafické API | Vulkan 1.2 |
-| Úložiště | 12 GB volného místa |
+| Procesor (CPU) | Quad-core 2,5 GHz |
+| Operační paměť (RAM) | 8 GB RAM |
+| Grafická karta (GPU) | Vulkan 1.2 kompatibilní IGPU |
+| Video paměť (VRM) | 0 GB |
+| Grafické API | Vulkan 1.2 nebo D3D12 |
+| Úložiště (SSD/HDD) | 12 GB volného místa |
 | Launcher | HB Launcher 1.0.0 nebo novější |
 
 ## Doporučené požadavky
 
 | Součást | Doporučeno |
 | --- | --- |
-| Operační systém | Windows 11 (64-bit) / Linux (glibc 2.35+) |
+| Operační systém (OS) | Windows 11 (64-bit) / Linux (glibc 2.35+) |
 | Architektura | x86_64 (amd64) |
-| Procesor | Hexa-core 3,4 GHz |
-| Operační paměť | 16 GB RAM |
-| Grafická karta | RTX 2060 / RX 6600 nebo novější |
-| Video paměť | 6 GB |
+| Procesor (CPU) | Hexa-core 3,4 GHz |
+| Operační paměť (RAM) | 16 GB RAM |
+| Grafická karta (GPU) | RTX 2060 / RX 6600 nebo novější |
+| Video paměť (VRM) | 6 GB |
 | Grafické API | Vulkan 1.2 |
-| Úložiště | 20 GB volného místa (SSD) |
+| Úložiště (SSD/HDD) | 20 GB volného místa (SSD) |
 
 ## Podporované operační systémy
 
 | Platforma | Stav | Spustitelný soubor |
 | --- | --- | --- |
 | Windows 10 / 11 (64-bit) | Plánováno | `BeneathTheHorizon.exe` |
+| Android | Plánováno | `BeneathTheHorizon.apk` |
 | Linux (x86_64) | Plánováno | `BeneathTheHorizon.x86_64` |
 | macOS | Nepodporováno | – |
-| Android | Nepodporováno | – |
 
 ## Poznámky
 

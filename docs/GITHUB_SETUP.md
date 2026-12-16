@@ -59,6 +59,27 @@ build launcheru, upravte `repository.owner`, `repository.name`,
 `assets/config/github-config.json`. Nový build pak bude výchozí adresu používat
 bez jakýchkoli změn ve skriptech.
 
+**Varianta C – fork nebo vlastní repozitář:** obsah složky `system-github/`
+můžete vložit do vlastního veřejného repozitáře na GitHubu (například přes
+tlačítko **Fork** nebo jako nový repozitář). Podmínkou je veřejná viditelnost
+(raw adresy GitHubu jsou bez přihlášení dostupné jen u veřejných repozitářů),
+větev s nahranými soubory a správně vyplněné `repository` a `endpoints`
+v `github-config.json` (nebo přepsání v Nastavení launcheru). Workflow
+`.github/workflows/tickets.yml` funguje i ve forku – stačí v něm nastavit
+vlastní tajný klíč `HB_TICKET_PRIVATE_KEY` (viz část 4).
+
+### Alternativa: GitHub Pages
+
+Stejné soubory lze místo raw adres publikovat přes **GitHub Pages**
+(Settings → Pages → Deploy from a branch). Launcher pak stačí nasměrovat na
+adresu Pages: v přepsání konfigurace (`user://hb_launcher/config.json`) nebo
+v `github-config.json` nastavte `repository.raw_base_url` na adresu Pages
+(např. `https://<uživatel>.github.io/<repozitář>`) a odpovídajícím způsobem
+`endpoints` (`<base>/catalog.json`, `<base>/launcher.json`, `<base>/news.json`,
+`<base>/tickets/`). Adresa musí používat HTTPS; domény Pages a GitHubu jsou v
+`network.allowed_domains` povolené. GitHub Pages mají vlastní limity velikosti
+a rychlosti publikace, proto je výchozím doporučeným hostitelem raw GitHub.
+
 ### Struktura konfigurace
 
 ```json
