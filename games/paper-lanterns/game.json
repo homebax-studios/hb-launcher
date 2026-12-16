@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "hb-0021",
+  "name": "Paper Lanterns",
+  "developer": "Homebax Studios",
+  "publisher": "Homebax Studios",
+  "version": "0.1.0",
+  "release_date": "2026-12-01",
+  "description": "Papírové lampiony, řeky a tiše hořící světlušky. Paper Lanterns je raný koncept připravované puzzle hry, ve které hráč vede světlo řekou nocí a skládá z papírových lampionů cestu domů. Hra je ve stavu draft: její metadata jsou v katalogu připravena, ale běžným uživatelům se nezobrazuje a nelze ji nainstalovat.",
+  "status": "draft",
+  "visibility": "public",
+  "featured": false,
+  "updated_at": "2026-12-01T08:00:00Z",
+  "content": {
+    "short_description": "Raný koncept připravované puzzle hry o papírových lampioncích a řece světla. Zatím nezveřejněno.",
+    "long_description_url": "README.md",
+    "genres": ["Puzzle"],
+    "tags": ["koncept", "připravujeme", "relaxační"],
+    "languages": ["cs"],
+    "features": [
+      "Ručně ilustrovaný svět řeky a lampionů",
+      "Hádanky založené na odrazu a prostupu světla",
+      "Bez časovačů a jakéhokoli tlaku na výkon"
+    ],
+    "screenshots": [
+      "media/screenshot-1.png"
+    ],
+    "trailers": [],
+    "cover_url": "media/cover.png",
+    "banner_url": "media/banner.png",
+    "icon_url": "media/icon.png"
+  },
+  "distribution": {
+    "download_url": "",
+    "download_size": 0,
+    "installed_size": 0,
+    "archive_format": "",
+    "checksum_sha256": "",
+    "download_mirrors": [],
+    "package_version": "0.1.0"
+  },
+  "platforms": {
+    "windows": {
+      "architecture": ["x86_64", "amd64"],
+      "minimum_os": "Windows 10 (64-bit) nebo novější",
+      "executable": "PaperLanterns.exe",
+      "launch_arguments": []
+    },
+    "linux": {
+      "architecture": ["x86_64", "amd64"],
+      "minimum_os": "Linux (glibc 2.31+)",
+      "executable": "PaperLanterns.x86_64",
+      "launch_arguments": []
+    }
+  },
+  "requirements": {
+    "minimum": {
+      "os": "Bude upřesněno",
+      "architecture": "x86_64 (amd64)",
+      "cpu": "Bude upřesněno",
+      "ram": "4 GB RAM (předběžně)",
+      "gpu": "OpenGL 3.3 kompatibilní GPU (předběžně)",
+      "vram": "512 MB (předběžně)",
+      "storage": "1 GB volného místa (předběžně)",
+      "graphics_api": "OpenGL 3.3 (předběžně)"
+    },
+    "recommended": {}
+  },
+  "versions": {
+    "current": "0.1.0",
+    "minimum_supported": "0.1.0",
+    "changelog_url": "CHANGELOG.md",
+    "update_manifest_url": ""
+  },
+  "launch": {
+    "executable": "PaperLanterns.exe",
+    "launch_arguments": [],
+    "required_hb_sdk": true,
+    "minimum_launcher_version": "1.0.0"
+  },
+  "license": {
+    "license_name": "Homebax Studios Pre-Release License",
+    "license_url": "LICENSE.md",
+    "third_party_licenses_url": "",
+    "copyright_holder": "Homebax Studios"
+  },
+  "security": {
+    "integrity_enabled": true,
+    "signature_required": false,
+    "sdk_required": true,
+    "online_authorization_required": true
+  }
+}

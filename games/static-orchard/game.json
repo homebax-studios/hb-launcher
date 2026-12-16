@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "hb-0016",
+  "name": "Static Orchard",
+  "developer": "Homebax Studios",
+  "publisher": "Homebax Studios",
+  "version": "1.2.0",
+  "release_date": "2025-06-14",
+  "description": "Meditativní simulace pěstování podivných plodin na opuštěné farmě. Static Orchard byl dokončen verzí 1.2.0 a vývoj byl následně ukončen. Hra je v katalogu vedena jako zastaralá (deprecated): zůstává viditelná včetně dokumentace, ale její balíčky již nejsou publikovány ani podporovány.",
+  "status": "deprecated",
+  "visibility": "public",
+  "featured": false,
+  "updated_at": "2026-09-18T10:15:00Z",
+  "content": {
+    "short_description": "Meditativní simulace pěstování podivných plodin na opuštěné farmě. Vývoj ukončen, balíčky již nejsou publikovány.",
+    "long_description_url": "README.md",
+    "genres": ["Simulace", "Relaxační"],
+    "tags": ["archiv", "pixel-art", "ukončený vývoj", "singleplayer"],
+    "languages": ["cs", "en"],
+    "features": [
+      "Přes 30 druhů plodin s vlastními podmínkami růstu",
+      "Cyklus dne a noci bez časového tlaku",
+      "Ručně kreslený pixel-art a ambientní soundtrack",
+      "Ukládání postupu do lokálního souboru"
+    ],
+    "screenshots": [
+      "media/screenshot-1.png"
+    ],
+    "trailers": [],
+    "cover_url": "media/cover.png",
+    "banner_url": "media/banner.png",
+    "icon_url": "media/icon.png"
+  },
+  "distribution": {
+    "download_url": "",
+    "download_size": 0,
+    "installed_size": 0,
+    "archive_format": "",
+    "checksum_sha256": "",
+    "download_mirrors": [],
+    "package_version": "1.2.0"
+  },
+  "platforms": {
+    "windows": {
+      "architecture": ["x86_64", "amd64"],
+      "minimum_os": "Windows 10 (64-bit) nebo novější",
+      "executable": "StaticOrchard.exe",
+      "launch_arguments": []
+    }
+  },
+  "requirements": {
+    "minimum": {
+      "os": "Windows 10 (64-bit)",
+      "architecture": "x86_64 (amd64)",
+      "cpu": "Dual-core 2,0 GHz",
+      "ram": "2 GB RAM",
+      "gpu": "OpenGL 3.3 kompatibilní GPU",
+      "vram": "256 MB",
+      "storage": "300 MB volného místa",
+      "graphics_api": "OpenGL 3.3"
+    },
+    "recommended": {
+      "os": "Windows 11 (64-bit)",
+      "architecture": "x86_64 (amd64)",
+      "cpu": "Quad-core 2,8 GHz",
+      "ram": "4 GB RAM",
+      "gpu": "OpenGL 4.3 kompatibilní GPU",
+      "vram": "512 MB",
+      "storage": "500 MB volného místa",
+      "graphics_api": "OpenGL 3.3"
+    }
+  },
+  "versions": {
+    "current": "1.2.0",
+    "minimum_supported": "1.2.0",
+    "changelog_url": "CHANGELOG.md",
+    "update_manifest_url": ""
+  },
+  "launch": {
+    "executable": "StaticOrchard.exe",
+    "launch_arguments": [],
+    "required_hb_sdk": false,
+    "minimum_launcher_version": "1.0.0"
+  },
+  "license": {
+    "license_name": "Homebax Studios Archive License",
+    "license_url": "LICENSE.md",
+    "third_party_licenses_url": "",
+    "copyright_holder": "Homebax Studios"
+  },
+  "security": {
+    "integrity_enabled": true,
+    "signature_required": false,
+    "sdk_required": false,
+    "online_authorization_required": false
+  }
+}

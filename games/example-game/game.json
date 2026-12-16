@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "id": "hb-0001",
+  "name": "Example Game",
+  "developer": "Homebax Studios",
+  "publisher": "Homebax Studios",
+  "version": "1.0.0",
+  "release_date": "2026-12-10",
+  "description": "Referenční hra Homebax Studios, která předvádí kompletní cestu hry od stažení a ověření balíčku až po autorizaci spuštění podepsaným Launch Ticketem přes HB SDK. Po spuštění z HB Launcheru zobrazí stav autorizace, ID hry, verzi hry a verzi launcheru.",
+  "status": "released",
+  "visibility": "public",
+  "featured": true,
+  "updated_at": "2026-12-10T09:00:00Z",
+  "content": {
+    "short_description": "Referenční hra Homebax Studios s ověřením Launch Ticketu přes HB SDK.",
+    "long_description_url": "README.md",
+    "genres": ["Ukázková hra", "Vývojářské nástroje"],
+    "tags": ["hb-sdk", "godot", "demo", "opensource"],
+    "languages": ["cs", "en"],
+    "features": [
+      "Ověření RSA-SHA256 podpisu launch ticketu",
+      "Krátkodobý ticket s expirací a nonce",
+      "Spuštění na Windows i Linuxu",
+      "Žádné externí závislosti kromě Godot 4.8+"
+    ],
+    "screenshots": [
+      "media/screenshot-1.png",
+      "media/screenshot-2.png",
+      "media/screenshot-3.png"
+    ],
+    "trailers": [],
+    "cover_url": "media/cover.png",
+    "banner_url": "media/banner.png",
+    "icon_url": "media/icon.png"
+  },
+  "distribution": {
+    "download_url": "https://raw.githubusercontent.com/HOMEbax-Studios/HB-Launcher-System/main/games/example-game/dist/example-game-1.0.0.zip",
+    "download_size": 9594,
+    "installed_size": 24576,
+    "archive_format": "zip",
+    "checksum_sha256": "0d3015fddc46a2401a91903d09d267eb86b34f1cd17b86d23ab41ab60671c90e",
+    "download_mirrors": [],
+    "package_version": "1.0.0"
+  },
+  "platforms": {
+    "windows": {
+      "architecture": ["x86_64", "amd64"],
+      "minimum_os": "Windows 10 (64-bit) nebo novější",
+      "executable": "ExampleGame.bat",
+      "launch_arguments": []
+    },
+    "linux": {
+      "architecture": ["x86_64", "amd64", "arm64", "aarch64"],
+      "minimum_os": "Linux (glibc 2.31+), X11 nebo Wayland",
+      "executable": "ExampleGame.sh",
+      "launch_arguments": []
+    }
+  },
+  "requirements": {
+    "minimum": {
+      "os": "Windows 10 (64-bit) / Linux (glibc 2.31+, X11 nebo Wayland)",
+      "architecture": "x86_64 (amd64); na Linuxu také arm64",
+      "cpu": "Dual-core 2,0 GHz",
+      "ram": "2 GB RAM",
+      "gpu": "Grafická karta kompatibilní s OpenGL 3.3 / OpenGL ES 3.0",
+      "vram": "256 MB",
+      "storage": "150 MB volného místa",
+      "graphics_api": "OpenGL 3.3 (renderer GL Compatibility)"
+    },
+    "recommended": {
+      "os": "Windows 11 (64-bit) / Linux (glibc 2.35+)",
+      "architecture": "x86_64 (amd64)",
+      "cpu": "Quad-core 3,0 GHz",
+      "ram": "4 GB RAM",
+      "gpu": "Dedikovaná GPU s OpenGL 3.3",
+      "vram": "512 MB",
+      "storage": "500 MB volného místa",
+      "graphics_api": "OpenGL 3.3 (renderer GL Compatibility)"
+    }
+  },
+  "versions": {
+    "current": "1.0.0",
+    "minimum_supported": "1.0.0",
+    "changelog_url": "CHANGELOG.md",
+    "update_manifest_url": ""
+  },
+  "launch": {
+    "executable": "ExampleGame.bat",
+    "launch_arguments": [],
+    "required_hb_sdk": true,
+    "minimum_launcher_version": "1.0.0"
+  },
+  "license": {
+    "license_name": "Homebax Studios Example License 1.0",
+    "license_url": "LICENSE.md",
+    "third_party_licenses_url": "",
+    "copyright_holder": "Homebax Studios"
+  },
+  "security": {
+    "integrity_enabled": true,
+    "signature_required": false,
+    "sdk_required": true,
+    "online_authorization_required": true
+  }
+}

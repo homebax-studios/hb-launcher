@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "hb-0012",
+  "name": "Hollow Signal",
+  "developer": "Homebax Studios",
+  "publisher": "Homebax Studios",
+  "version": "0.4.0",
+  "release_date": "2026-12-05",
+  "description": "Experimentální logická hra o dekódování zpráv z prázdné rádiové stanice. Každá frekvence skrývá jiný vzor a každé správné ladění odemyká další vrstvu tajemství. Verze 0.4.0 je testovací build: v katalogu se zobrazuje pouze při zapnutém testovacím režimu a instalační balíček zatím nebyl publikován.",
+  "status": "testing",
+  "visibility": "public",
+  "featured": false,
+  "updated_at": "2026-12-05T14:00:00Z",
+  "content": {
+    "short_description": "Experimentální logická hra o dekódování zpráv z prázdné rádiové stanice. Testovací build 0.4.0.",
+    "long_description_url": "README.md",
+    "genres": ["Logická", "Sci-fi"],
+    "tags": ["testovací", "hádanky", "audio", "atmosférická"],
+    "languages": ["cs", "en"],
+    "features": [
+      "Ručně navržené rádiové frekvence a dekódovací hádanky",
+      "Příběh vyprávěný výhradně zvukem a textovými přepisy",
+      "Systém nápověd bez penalizace",
+      "Plná podpora ovládání klávesnicí"
+    ],
+    "screenshots": [
+      "media/screenshot-1.png",
+      "media/screenshot-2.png"
+    ],
+    "trailers": [],
+    "cover_url": "media/cover.png",
+    "banner_url": "media/banner.png",
+    "icon_url": "media/icon.png"
+  },
+  "distribution": {
+    "download_url": "",
+    "download_size": 0,
+    "installed_size": 0,
+    "archive_format": "",
+    "checksum_sha256": "",
+    "download_mirrors": [],
+    "package_version": "0.4.0"
+  },
+  "platforms": {
+    "windows": {
+      "architecture": ["x86_64", "amd64"],
+      "minimum_os": "Windows 10 (64-bit) nebo novější",
+      "executable": "HollowSignal.exe",
+      "launch_arguments": []
+    },
+    "linux": {
+      "architecture": ["x86_64", "amd64"],
+      "minimum_os": "Linux (glibc 2.31+), X11 nebo Wayland",
+      "executable": "HollowSignal.x86_64",
+      "launch_arguments": []
+    }
+  },
+  "requirements": {
+    "minimum": {
+      "os": "Windows 10 (64-bit) / Linux (glibc 2.31+)",
+      "architecture": "x86_64 (amd64)",
+      "cpu": "Dual-core 2,4 GHz",
+      "ram": "4 GB RAM",
+      "gpu": "OpenGL 3.3 kompatibilní GPU",
+      "vram": "512 MB",
+      "storage": "2 GB volného místa",
+      "graphics_api": "OpenGL 3.3 (GL Compatibility)"
+    },
+    "recommended": {
+      "os": "Windows 11 (64-bit) / Linux (glibc 2.35+)",
+      "architecture": "x86_64 (amd64)",
+      "cpu": "Quad-core 3,0 GHz",
+      "ram": "8 GB RAM",
+      "gpu": "OpenGL 4.5 kompatibilní GPU",
+      "vram": "1 GB",
+      "storage": "4 GB volného místa",
+      "graphics_api": "OpenGL 3.3 (GL Compatibility)"
+    }
+  },
+  "versions": {
+    "current": "0.4.0",
+    "minimum_supported": "0.3.0",
+    "changelog_url": "CHANGELOG.md",
+    "update_manifest_url": ""
+  },
+  "launch": {
+    "executable": "HollowSignal.exe",
+    "launch_arguments": [],
+    "required_hb_sdk": true,
+    "minimum_launcher_version": "1.0.0"
+  },
+  "license": {
+    "license_name": "Homebax Studios Testing Build License",
+    "license_url": "LICENSE.md",
+    "third_party_licenses_url": "",
+    "copyright_holder": "Homebax Studios"
+  },
+  "security": {
+    "integrity_enabled": true,
+    "signature_required": false,
+    "sdk_required": true,
+    "online_authorization_required": true
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/HOMEbax-Studios/HB-Launcher-System/main/schemas/game.schema.json",
+  "title": "HB Launcher game.json",
+  "description": "Authoritative metadata of one game: identity, content, distribution, platforms, requirements, versions, launch, license and security.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema_version", "id", "name", "developer", "version", "status"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "description": "Game ID; must match the id of the catalog entry."
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "developer": { "type": "string", "minLength": 1 },
+    "publisher": { "type": "string" },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]+)?$",
+      "description": "Current version (semantic versioning)."
+    },
+    "release_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "Release date in YYYY-MM-DD format."
+    },
+    "description": { "type": "string", "description": "Full description shown on the details page." },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "testing", "released", "deprecated", "unavailable"],
+      "description": "draft = hidden; testing = visible only in testing mode; released = available; deprecated = outdated; unavailable = not available."
+    },
+    "visibility": {
+      "type": "string",
+      "enum": ["public", "hidden"],
+      "default": "public"
+    },
+    "featured": { "type": "boolean", "default": false },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "content": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "short_description": { "type": "string" },
+        "long_description_url": { "$ref": "#/$defs/content_ref", "description": "Markdown document with the long description (README.md)." },
+        "genres": { "type": "array", "items": { "type": "string" } },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "languages": { "type": "array", "items": { "type": "string" }, "description": "ISO 639-1 language codes." },
+        "features": { "type": "array", "items": { "type": "string" } },
+        "screenshots": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/content_ref" },
+          "description": "Screenshot images; relative to the game.json directory or absolute HTTPS URLs."
+        },
+        "trailers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/content_ref" },
+          "description": "Video URLs (HTTPS) or relative paths."
+        },
+        "cover_url": { "$ref": "#/$defs/content_ref" },
+        "banner_url": { "$ref": "#/$defs/content_ref" },
+        "icon_url": { "$ref": "#/$defs/content_ref" }
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Default package information. An empty download_url means the package is not published yet and the game is not installable.",
+      "properties": {
+        "download_url": {
+          "type": "string",
+          "description": "Absolute HTTPS URL of the package archive, or empty string when no package is published."
+        },
+        "download_size": { "type": "integer", "minimum": 0, "description": "Archive size in bytes. Required (> 0) when download_url is set." },
+        "installed_size": { "type": "integer", "minimum": 0, "description": "Approximate size after installation in bytes." },
+        "archive_format": { "type": "string", "enum": ["", "zip"], "description": "Archive format. Only 'zip' is supported for installation." },
+        "checksum_sha256": {
+          "type": "string",
+          "pattern": "^([0-9a-fA-F]{64})?$",
+          "description": "SHA-256 of the archive (64 hex characters). Required when download_url is set."
+        },
+        "download_mirrors": {
+          "type": "array",
+          "description": "Fallback HTTPS URLs for the same archive.",
+          "items": { "type": "string", "pattern": "^https://" }
+        },
+        "package_version": { "type": "string", "description": "Version of the package inside the archive (semantic versioning)." }
+      }
+    },
+    "platforms": {
+      "type": "object",
+      "description": "Per-platform overrides. Supported keys: windows, linux.",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^(windows|linux)$": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "architecture": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "Supported CPU architectures (x86_64/amd64, arm64/aarch64). Empty means any."
+            },
+            "minimum_os": { "type": "string" },
+            "download_url": { "type": "string", "description": "Platform-specific HTTPS package URL. Empty falls back to distribution.download_url." },
+            "download_size": { "type": "integer", "minimum": 0 },
+            "installed_size": { "type": "integer", "minimum": 0 },
+            "archive_format": { "type": "string", "enum": ["", "zip"] },
+            "checksum_sha256": { "type": "string", "pattern": "^([0-9a-fA-F]{64})?$" },
+            "download_mirrors": {
+              "type": "array",
+              "items": { "type": "string", "pattern": "^https://" }
+            },
+            "executable": { "type": "string", "description": "Relative path to the executable inside the install directory." },
+            "launch_arguments": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "minimum": { "$ref": "#/$defs/requirement_block" },
+        "recommended": { "$ref": "#/$defs/requirement_block" }
+      }
+    },
+    "versions": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "current": { "type": "string", "description": "Current version; must not be newer than the top-level version." },
+        "minimum_supported": { "type": "string", "description": "Oldest version that can still be updated incrementally; older installs get a full archive update." },
+        "changelog_url": { "$ref": "#/$defs/content_ref" },
+        "update_manifest_url": {
+          "$ref": "#/$defs/content_ref",
+          "description": "Optional update manifest (see manifest.schema.json) enabling changed-files-only updates."
+        }
+      }
+    },
+    "launch": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "executable": { "type": "string", "description": "Default relative path to the executable inside the install directory." },
+        "launch_arguments": { "type": "array", "items": { "type": "string" } },
+        "required_hb_sdk": { "type": "boolean", "default": false },
+        "minimum_launcher_version": { "type": "string", "description": "Minimum HB Launcher version required to launch the game (semantic versioning)." }
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "license_name": { "type": "string" },
+        "license_url": { "$ref": "#/$defs/content_ref" },
+        "third_party_licenses_url": { "$ref": "#/$defs/content_ref" },
+        "copyright_holder": { "type": "string" }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "integrity_enabled": { "type": "boolean", "default": true, "description": "Verifies SHA-256 of the package and the install manifest." },
+        "signature_required": { "type": "boolean", "default": false },
+        "sdk_required": { "type": "boolean", "default": false, "description": "Game verifies a signed launch ticket through HB SDK." },
+        "online_authorization_required": { "type": "boolean", "default": false, "description": "Launcher must obtain a signed launch ticket before starting the game." }
+      }
+    }
+  },
+  "$defs": {
+    "content_ref": {
+      "type": "string",
+      "description": "Relative path (no '..') resolved against the game.json directory, or an absolute HTTPS URL."
+    },
+    "requirement_block": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "os": { "type": "string" },
+        "architecture": { "type": "string" },
+        "cpu": { "type": "string" },
+        "ram": { "type": "string" },
+        "gpu": { "type": "string" },
+        "vram": { "type": "string" },
+        "storage": { "type": "string" },
+        "graphics_api": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

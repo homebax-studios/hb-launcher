@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "hb-0009",
+  "name": "Beneath The Horizon",
+  "developer": "Homebax Studios",
+  "publisher": "Homebax Studios",
+  "version": "0.1.5",
+  "release_date": "2026-11-28",
+  "description": "Klidná dobrodružná hra o průzkumu roztroušeného souostroví, opuštěných majácích a příbězích, které zůstaly pod hladinou. Hráč prozkoumává pobřeží vlastním tempem, skládá deníkové záznamy posledních strážců majáků a rozhoduje, které světlo nechá hořet. Metadata a dokumentace jsou připravené, instalační balíček však zatím nebyl publikován – launcher proto hru zobrazí, ale neumožní její instalaci.",
+  "status": "released",
+  "visibility": "public",
+  "featured": true,
+  "updated_at": "2026-11-28T18:30:00Z",
+  "content": {
+    "short_description": "Klidná dobrodružná hra o průzkumu souostroví, opuštěných majácích a příbězích pod hladinou. Balíček zatím nebyl publikován.",
+    "long_description_url": "README.md",
+    "genres": ["Dobrodružná", "Průzkum"],
+    "tags": ["atmosférická", "singleplayer", "příběh", "průzkum"],
+    "languages": ["cs", "en"],
+    "features": [
+      "Otevřené souostroví k průzkumu vlastním tempem",
+      "Nelineární příběh skládaný z deníkových záznamů",
+      "Bez bojových mechanik, důraz na atmosféru a objevování",
+      "Ručně komponovaný ambientní soundtrack"
+    ],
+    "screenshots": [
+      "media/screenshot-1.png",
+      "media/screenshot-2.png"
+    ],
+    "trailers": [],
+    "cover_url": "media/cover.png",
+    "banner_url": "media/banner.png",
+    "icon_url": "media/icon.png"
+  },
+  "distribution": {
+    "download_url": "",
+    "download_size": 0,
+    "installed_size": 0,
+    "archive_format": "",
+    "checksum_sha256": "",
+    "download_mirrors": [],
+    "package_version": "0.1.5"
+  },
+  "platforms": {
+    "windows": {
+      "architecture": ["x86_64", "amd64"],
+      "minimum_os": "Windows 10 (64-bit) nebo novější",
+      "executable": "BeneathTheHorizon.exe",
+      "launch_arguments": []
+    },
+    "linux": {
+      "architecture": ["x86_64", "amd64"],
+      "minimum_os": "Linux (glibc 2.31+), X11 nebo Wayland",
+      "executable": "BeneathTheHorizon.x86_64",
+      "launch_arguments": []
+    }
+  },
+  "requirements": {
+    "minimum": {
+      "os": "Windows 10 (64-bit) / Linux (glibc 2.31+)",
+      "architecture": "x86_64 (amd64)",
+      "cpu": "Quad-core 2,5 GHz",
+      "ram": "8 GB RAM",
+      "gpu": "Vulkan 1.2 kompatibilní GPU (GTX 1050 / RX 570)",
+      "vram": "2 GB",
+      "storage": "12 GB volného místa",
+      "graphics_api": "Vulkan 1.2"
+    },
+    "recommended": {
+      "os": "Windows 11 (64-bit) / Linux (glibc 2.35+)",
+      "architecture": "x86_64 (amd64)",
+      "cpu": "Hexa-core 3,4 GHz",
+      "ram": "16 GB RAM",
+      "gpu": "RTX 2060 / RX 6600 nebo novější",
+      "vram": "6 GB",
+      "storage": "20 GB volného místa (SSD)",
+      "graphics_api": "Vulkan 1.2"
+    }
+  },
+  "versions": {
+    "current": "0.1.5",
+    "minimum_supported": "0.1.0",
+    "changelog_url": "CHANGELOG.md",
+    "update_manifest_url": ""
+  },
+  "launch": {
+    "executable": "BeneathTheHorizon.exe",
+    "launch_arguments": [],
+    "required_hb_sdk": true,
+    "minimum_launcher_version": "1.0.0"
+  },
+  "license": {
+    "license_name": "Homebax Studios Pre-Release License",
+    "license_url": "LICENSE.md",
+    "third_party_licenses_url": "",
+    "copyright_holder": "Homebax Studios"
+  },
+  "security": {
+    "integrity_enabled": true,
+    "signature_required": false,
+    "sdk_required": true,
+    "online_authorization_required": true
+  }
+}

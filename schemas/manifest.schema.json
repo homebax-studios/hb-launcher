@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/HOMEbax-Studios/HB-Launcher-System/main/schemas/manifest.schema.json",
+  "title": "HB Launcher file manifest (update manifest and install manifest)",
+  "description": "Used in two places with the same 'files' list: (1) update manifest published at versions.update_manifest_url in game.json (what the newest version should contain, files may carry a relative or HTTPS url), and (2) install manifest written by the installer to <install_dir>/.hb/install.json (what is actually on disk).",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema_version", "game_id", "version", "files"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "game_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]+)?$",
+      "description": "Version the manifest describes. An update manifest must match the game.json version."
+    },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "base_url": {
+      "type": "string",
+      "description": "Optional base URL (HTTPS or relative to the manifest) against which relative file urls are resolved."
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["path", "size", "sha256"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Relative file path inside the install directory using forward slashes. Absolute paths, backslashes and '..' segments are rejected."
+          },
+          "size": { "type": "integer", "minimum": 0 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" },
+          "url": {
+            "type": "string",
+            "description": "Where to download this file for an update: relative to base_url / manifest directory, or an absolute HTTPS URL. Not present in install manifests."
+          }
+        }
+      }
+    },
+    "installed_at": { "type": "string", "format": "date-time", "description": "Install manifest only." },
+    "source_url": { "type": "string", "description": "Install manifest only: package URL the installation came from." },
+    "package_sha256": { "type": "string", "pattern": "^([0-9a-fA-F]{64})?$", "description": "Install manifest only." },
+    "platform": { "type": "string", "description": "Install manifest only: platform id." },
+    "executable": { "type": "string", "description": "Install manifest only: relative executable path." },
+    "integrity_enabled": { "type": "boolean", "description": "Install manifest only." }
+  }
+}

@@ -1,0 +1,80 @@
+name: Issue launch tickets
+
+# Produces short-lived signed launch tickets for released/testing games.
+# Requires the repository secret HB_TICKET_PRIVATE_KEY (PEM of the RSA private
+# key matching the public key embedded in HB Launcher). The key is written to
+# a temporary file outside the checkout and removed after the run.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      ttl_seconds:
+        description: "Ticket lifetime in seconds (60-86400)"
+        required: false
+        default: "600"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: issue-launch-tickets
+  cancel-in-progress: false
+
+jobs:
+  tickets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify signing secret is configured
+        env:
+          HB_TICKET_PRIVATE_KEY: ${{ secrets.HB_TICKET_PRIVATE_KEY }}
+        run: |
+          if [ -z "$HB_TICKET_PRIVATE_KEY" ]; then
+            echo "::error::Repository secret HB_TICKET_PRIVATE_KEY is not configured. See docs/GITHUB_SETUP.md."
+            exit 1
+          fi
+
+      - name: Write private key to temporary file
+        env:
+          HB_TICKET_PRIVATE_KEY: ${{ secrets.HB_TICKET_PRIVATE_KEY }}
+        run: |
+          KEY_FILE="$(mktemp "${RUNNER_TEMP}/hb_ticket_key.XXXXXX.pem")"
+          chmod 600 "$KEY_FILE"
+          printf '%s\n' "$HB_TICKET_PRIVATE_KEY" > "$KEY_FILE"
+          echo "HB_TICKET_PRIVATE_KEY_FILE=$KEY_FILE" >> "$GITHUB_ENV"
+
+      - name: Issue tickets
+        env:
+          HB_TICKET_KEY_ID: hb-prod-2026-01
+          HB_LAUNCHER_VERSION: "1.0.0"
+          HB_TICKET_TTL_SECONDS: ${{ github.event.inputs.ttl_seconds || '600' }}
+          HB_SYSTEM_DIR: ${{ github.workspace }}
+        run: |
+          chmod +x scripts/issue_tickets.sh
+          scripts/issue_tickets.sh "$GITHUB_WORKSPACE/tickets"
+
+      - name: Publish tickets
+        run: |
+          git config user.name "hb-ticket-bot"
+          git config user.email "hb-ticket-bot@users.noreply.github.com"
+          git add tickets/*.ticket
+          if git diff --cached --quiet; then
+            echo "No ticket changes to publish."
+          else
+            git commit -m "chore(tickets): refresh launch tickets [skip ci]"
+            git push
+          fi
+
+      - name: Remove private key
+        if: always()
+        run: |
+          if [ -n "${HB_TICKET_PRIVATE_KEY_FILE:-}" ] && [ -f "$HB_TICKET_PRIVATE_KEY_FILE" ]; then
+            shred -u "$HB_TICKET_PRIVATE_KEY_FILE" 2>/dev/null || rm -f "$HB_TICKET_PRIVATE_KEY_FILE"
+          fi
